@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Handling</title>
+</head>
+<body>
+
+<h2>JavaScript Event Handling</h2>
+
+<button onclick="mouseClick()"
+        onmouseover="mouseOver()"
+        onmouseout="mouseOut()">
+    Click Me
+</button>
+
+<p id="mouse">Mouse event output</p>
+
+<input type="text"
+       id="key"
+       onkeydown="keyDown()"
+       onkeyup="keyUp()"
+       placeholder="Type something">
+
+<p id="keyboard">Keyboard event output</p>
+
+<script>
+function mouseClick() {
+    document.getElementById("mouse").innerHTML =
+    "Mouse Clicked!";
+}
+
+function mouseOver() {
+    document.getElementById("mouse").innerHTML =
+    "Mouse Over!";
+}
+
+function mouseOut() {
+    document.getElementById("mouse").innerHTML =
+    "Mouse Out!";
+}
+
+function keyDown() {
+    document.getElementById("keyboard").innerHTML =
+    "Key Pressed!";
+}
+
+function keyUp() {
+    document.getElementById("keyboard").innerHTML =
+    "Key Released!";
+}
+</script>
+
+</body>
+</html>
