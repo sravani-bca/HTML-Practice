@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TypeScript Interface</title>
+</head>
+<body>
+
+    <h2>TypeScript Interface Example</h2>
+    <p id="demo"></p>
+
+    <script>
+        interface Student {
+            name: string;
+            age: number;
+            course: string;
+        }
+
+        let student: Student = {
+            name: "Sravani",
+            age: 18,
+            course: "BCA"
+        };
+
+        document.getElementById("demo")!.innerHTML =
+            "Student Name: " + student.name + "<br>" +
+            "Age: " + student.age + "<br>" +
+            "Course: " + student.course;
+    </script>
+
+</body>
+</html>
