@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TypeScript Classes</title>
+</head>
+<body>
+
+    <h2>TypeScript Classes Example</h2>
+    <p id="demo"></p>
+
+    <script>
+        class Student {
+            name: string;
+            age: number;
+            course: string;
+
+            constructor(name: string, age: number, course: string) {
+                this.name = name;
+                this.age = age;
+                this.course = course;
+            }
+
+            display(): string {
+                return "Name: " + this.name +
+                       "<br>Age: " + this.age +
+                       "<br>Course: " + this.course;
+            }
+        }
+
+        let s1 = new Student("Sravani", 18, "BCA");
+
+        document.getElementById("demo")!.innerHTML = s1.display();
+    </script>
+
+</body>
+</html>
