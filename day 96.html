@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generics in TypeScript</title>
+</head>
+<body>
+    <h2>Generic Function, Class and Interface</h2>
+    <p id="demo"></p>
+
+    <script>
+        // Generic Function
+        function display<T>(value: T): T {
+            return value;
+        }
+
+        // Generic Interface
+        interface Data<T> {
+            value: T;
+            show(): T;
+        }
+
+        // Generic Class
+        class Box<T> implements Data<T> {
+            value: T;
+
+            constructor(value: T) {
+                this.value = value;
+            }
+
+            show(): T {
+                return this.value;
+            }
+        }
+
+        // Creating objects
+        let obj1 = new Box<number>(100);
+        let obj2 = new Box<string>("Hello");
+
+        // Display output
+        document.getElementById("demo")!.innerHTML =
+            "Generic Function: " + display<number>(50) +
+            "<br>Generic Class: " + obj1.show() +
+            "<br>Generic Interface: " + obj2.show();
+    </script>
+</body>
+</html>
