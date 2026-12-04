@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TypeScript Enums</title>
+</head>
+<body>
+
+    <h2>TypeScript Enums Example</h2>
+
+    <p id="result"></p>
+
+    <script>
+        // Enum declaration
+        enum Student {
+            Name = "Sravani",
+            Course = "BCA",
+            Year = 1,
+            Marks = 85
+        }
+
+        enum Days {
+            Sunday = 1,
+            Monday,
+            Tuesday,
+            Wednesday,
+            Thursday,
+            Friday,
+            Saturday
+        }
+
+        // Display enum values
+        let details: string = "";
+
+        details += "Student Name: " + Student.Name + "<br>";
+        details += "Course: " + Student.Course + "<br>";
+        details += "Year: " + Student.Year + "<br>";
+        details += "Marks: " + Student.Marks + "<br>";
+        details += "Day Number: " + Days.Monday + "<br>";
+        details += "Day Name: " + Days[2];
+
+        document.getElementById("result")!.innerHTML = details;
+    </script>
+
+</body>
+</html>
