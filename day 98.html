@@ -2,64 +2,77 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Advanced Types in JavaScript</title>
+    <title>Advanced Types in TypeScript</title>
 </head>
 <body>
 
-<h2>Advanced Types in JavaScript</h2>
+<h2>Advanced Types in TypeScript</h2>
 
 <button onclick="displayTypes()">Click Here</button>
 
 <p id="output"></p>
 
 <script>
-function displayTypes() {
+function displayTypes(): void {
 
-    // 1. Array
-    let fruits = ["Apple", "Mango", "Orange"];
+    // 1. Union Type
+    let value: string | number;
+    value = "Sravani";
 
-    // 2. Object
-    let student = {
-        name: "Sravani",
-        age: 18,
-        course: "BCA"
+    // 2. Intersection Type
+    type Person = {
+        name: string;
     };
 
-    // 3. Function
-    function add(a, b) {
-        return a + b;
+    type Student = {
+        rollNo: number;
+    };
+
+    type CollegeStudent = Person & Student;
+
+    let student: CollegeStudent = {
+        name: "Sravani",
+        rollNo: 101
+    };
+
+    // 3. Literal Type
+    let direction: "left" | "right" = "left";
+
+    // 4. Type Alias
+    type Marks = number;
+
+    let totalMarks: Marks = 450;
+
+    // 5. Tuple Type
+    let details: [string, number] = ["BCA", 18];
+
+    // 6. Enum Type
+    enum Color {
+        Red,
+        Green,
+        Blue
     }
 
-    // 4. Date
-    let today = new Date();
+    // 7. Optional Properties
+    type Employee = {
+        name: string;
+        age?: number;
+    };
 
-    // 5. Map
-    let studentMarks = new Map();
-    studentMarks.set("Maths", 90);
-    studentMarks.set("English", 85);
-
-    // 6. Set
-    let numbers = new Set([10, 20, 30, 10]);
-
-    // 7. Symbol
-    let id = Symbol("Student ID");
+    let emp: Employee = {
+        name: "Ravi"
+    };
 
     // Display Output
-    document.getElementById("output").innerHTML =
-        "Array: " + fruits + "<br><br>" +
-
-        "Object: " + student.name + ", " +
-        student.age + ", " + student.course + "<br><br>" +
-
-        "Function Addition: " + add(10, 20) + "<br><br>" +
-
-        "Date: " + today.toDateString() + "<br><br>" +
-
-        "Map: " + studentMarks.get("Maths") + "<br><br>" +
-
-        "Set: " + [...numbers] + "<br><br>" +
-
-        "Symbol: " + id.toString();
+    document.getElementById("output")!.innerHTML =
+        "Union Type: " + value + "<br><br>" +
+        "Intersection Type: " + student.name + ", " +
+        student.rollNo + "<br><br>" +
+        "Literal Type: " + direction + "<br><br>" +
+        "Type Alias: " + totalMarks + "<br><br>" +
+        "Tuple Type: " + details + "<br><br>" +
+        "Enum Type: " + Color.Green + "<br><br>" +
+        "Optional Property: " + emp.name;
 }
 </script>
 
