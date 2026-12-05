@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Advanced Types in JavaScript</title>
+</head>
+<body>
+
+<h2>Advanced Types in JavaScript</h2>
+
+<button onclick="displayTypes()">Click Here</button>
+
+<p id="output"></p>
+
+<script>
+function displayTypes() {
+
+    // 1. Array
+    let fruits = ["Apple", "Mango", "Orange"];
+
+    // 2. Object
+    let student = {
+        name: "Sravani",
+        age: 18,
+        course: "BCA"
+    };
+
+    // 3. Function
+    function add(a, b) {
+        return a + b;
+    }
+
+    // 4. Date
+    let today = new Date();
+
+    // 5. Map
+    let studentMarks = new Map();
+    studentMarks.set("Maths", 90);
+    studentMarks.set("English", 85);
+
+    // 6. Set
+    let numbers = new Set([10, 20, 30, 10]);
+
+    // 7. Symbol
+    let id = Symbol("Student ID");
+
+    // Display Output
+    document.getElementById("output").innerHTML =
+        "Array: " + fruits + "<br><br>" +
+
+        "Object: " + student.name + ", " +
+        student.age + ", " + student.course + "<br><br>" +
+
+        "Function Addition: " + add(10, 20) + "<br><br>" +
+
+        "Date: " + today.toDateString() + "<br><br>" +
+
+        "Map: " + studentMarks.get("Maths") + "<br><br>" +
+
+        "Set: " + [...numbers] + "<br><br>" +
+
+        "Symbol: " + id.toString();
+}
+</script>
+
+</body>
+</html>
